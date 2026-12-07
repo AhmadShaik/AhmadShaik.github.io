@@ -1,9 +1,10 @@
 import {
   profile, headline, modelCards, publications, recognition, education, checkpoints,
-  articles, mediumProfile, linkedinPosts, principles, philosophy, interests, archLayers, archModels, pillars, outcomes, caseStudies,
+  mediumProfile, linkedinPosts, principles, philosophy, interests, archLayers, archModels, pillars, outcomes, caseStudies,
 } from '../content';
 import type { Metric, ModelCard } from '../content';
 import { $, esc, countUp, fmt } from '../util';
+import { allWriting, writingUrl, linkAttrs } from '../writing';
 
 const statusPill: Record<string, string> = {
   production: 'acid', pilot: 'cyan', platform: 'cyan', shipped: '',
@@ -193,12 +194,19 @@ const fmtDate = (iso: string) =>
   new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 export function renderWriting() {
-  const hash = (url: string) => (url.match(/-([0-9a-f]{10,12})$/)?.[1] ?? '0000000').slice(0, 7);
+  const hash = (url: string) => {
+    const m = url.match(/-([0-9a-f]{10,12})$/)?.[1];
+    if (m) return m.slice(0, 7);
+    let h = 5381; // stable short hash for posts on this site
+    for (const ch of url) h = ((h << 5) + h + ch.charCodeAt(0)) >>> 0;
+    return h.toString(16).padStart(7, '0').slice(0, 7);
+  };
+  const articles = allWriting;
   $('#medium-log').innerHTML = `
-    <div class="log-head"><span>$ git log --source=<b>medium</b></span><a href="${mediumProfile}" target="_blank" rel="noopener">all posts ↗</a></div>
+    <div class="log-head"><span>$ git log --source=<b>site,medium</b></span><span><a href="${writingUrl}">all writing →</a> · <a href="${mediumProfile}" target="_blank" rel="noopener">medium ↗</a></span></div>
     ${articles
       .map(
-        (a, i) => `<a class="log-item${i >= 5 ? ' extra' : ''}" href="${a.url}" target="_blank" rel="noopener" title="${esc(a.summary)}">
+        (a, i) => `<a class="log-item${i >= 5 ? ' extra' : ''}" href="${a.url}"${linkAttrs(a)} title="${esc(a.summary)}">
         <span class="log-hash">${hash(a.url)}</span>
         <span class="log-title">${esc(a.title)}</span>
         <span class="log-meta">${fmtDate(a.date)} · ${a.minutes} min</span>
@@ -269,7 +277,7 @@ export function renderExec() {
       <h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}
     </header>`;
   const jobs = checkpoints.filter((c) => !c.role.startsWith('BTech')).reverse();
-  const latest = [...articles].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+  const latest = allWriting.slice(0, 3);
 
   $('#exec').innerHTML = `
   <section class="xh">
@@ -381,8 +389,8 @@ export function renderExec() {
         <h4 class="mono">Recognition</h4>
         <ul class="plain">${recognition.map((r) => `<li><b>${esc(r.what)}</b> ${esc(r.where)} <span class="mono">${esc(r.when)}</span></li>`).join('')}</ul>
         <h4 class="mono">Writing</h4>
-        <ul class="plain">${latest.map((a) => `<li><a href="${a.url}" target="_blank" rel="noopener">${esc(a.title)}</a></li>`).join('')}</ul>
-        <p class="mono small"><a href="${mediumProfile}" target="_blank" rel="noopener">all ${articles.length} articles ↗</a></p>
+        <ul class="plain">${latest.map((a) => `<li><a href="${a.url}"${linkAttrs(a)}>${esc(a.title)}</a></li>`).join('')}</ul>
+        <p class="mono small"><a href="${writingUrl}">all ${allWriting.length} articles →</a></p>
       </div>
       <div>
         <h4 class="mono">How I approach AI</h4>

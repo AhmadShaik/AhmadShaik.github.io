@@ -6,10 +6,14 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "photos": "node scripts/photos.mjs",
+    "preview:drafts": "DRAFTS=1 vite build --outDir dist-drafts && vite preview --outDir dist-drafts"
   },
   "devDependencies": {
     "@types/three": "^0.187.0",
+    "marked": "^18.4.0",
+    "sharp": "^0.35.6",
     "typescript": "^7.0.2",
     "vite": "^8.4.0"
   },

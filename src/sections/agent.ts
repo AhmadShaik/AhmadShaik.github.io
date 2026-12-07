@@ -1,8 +1,9 @@
 import {
-  profile, checkpoints, modelCards, expertise, publications, recognition, education, articles, linkedinPosts, mediumProfile,
+  profile, checkpoints, modelCards, expertise, publications, recognition, education, linkedinPosts, mediumProfile,
   principles, philosophy, interests, expertiseAreas,
 } from '../content';
 import { esc } from '../util';
+import { allWriting, writingUrl, linkAttrs } from '../writing';
 
 interface Chunk { id: string; title: string; text: string; href: string }
 
@@ -32,7 +33,7 @@ function buildCorpus(): Chunk[] {
   publications.forEach((p, i) => c.push({ id: `pub-${i}`, title: `paper · ${p.venue}`, text: `${p.title}. Published in ${p.venue}. Research on steganography, reversible data hiding, image processing, information security.`, href: '#research' }));
   c.push({ id: 'awards', title: 'Recognition & talks', text: recognition.map((r) => `${r.what}, ${r.where} ${r.when}`).join('. ') + '. Speaking, conferences, awards.', href: '#research' });
   c.push({ id: 'edu', title: 'Education', text: education.map((e) => `${e.degree}, ${e.school}, ${e.year}`).join('. ') + '. Degrees, university, PhD thesis.', href: '#research' });
-  articles.forEach((a, i) => c.push({ id: `post-${i}`, title: `article · ${a.title}`, text: `${a.summary} Medium article, blog post, writing (${a.date}). Topics: ${a.tags.join(', ')}.`, href: a.url }));
+  allWriting.forEach((a, i) => c.push({ id: `post-${i}`, title: `article · ${a.title}`, text: `${a.summary} ${a.own ? 'Article on this site' : 'Medium article'}, blog post, writing (${a.date}). Topics: ${a.tags.join(', ')}.`, href: a.url }));
   linkedinPosts.forEach((p, i) => c.push({ id: `li-${i}`, title: `linkedin post · ${p.date}`, text: `${p.text} LinkedIn post.`, href: p.url }));
   return c;
 }
@@ -166,7 +167,7 @@ export function initAgent(opts: { setMode: (m: 'exec' | 'explorer') => void; ope
     },
     skills: () => print(Object.entries(expertise).map(([k, v]) => `<span class="cy">${esc(k)}</span>: ${v.map(esc).join(', ')}`).join('\n')),
     pubs: () => print(publications.map((p, i) => `[${i + 1}] ${esc(p.title)}\n    <span class="cy">${esc(p.venue)}</span>`).join('\n') + `\n<a href="${L.scholar}" target="_blank" rel="noopener">→ Google Scholar</a>`),
-    posts: () => print(articles.map((x) => `<span class="cy">${x.date}</span> <a href="${x.url}" target="_blank" rel="noopener">${esc(x.title)}</a>`).join('\n') + `\n<a href="${mediumProfile}" target="_blank" rel="noopener">→ all on Medium</a> · <a href="${L.linkedin}/recent-activity/all/" target="_blank" rel="noopener">LinkedIn posts</a>`),
+    posts: () => print(allWriting.map((x) => `<span class="cy">${x.date}</span> <a href="${x.url}"${linkAttrs(x)}>${esc(x.title)}</a>`).join('\n') + `\n<a href="${writingUrl}">→ all writing</a> · <a href="${mediumProfile}" target="_blank" rel="noopener">Medium</a> · <a href="${L.linkedin}/recent-activity/all/" target="_blank" rel="noopener">LinkedIn posts</a>`),
     medium: () => { window.open(mediumProfile, '_blank', 'noopener'); print('opening medium ↗'); },
     awards: () => print(recognition.map((r) => `★ ${esc(r.what)} — ${esc(r.where)} (${esc(r.when)})`).join('\n')),
     contact: () => print(`email    <a href="mailto:${profile.email}">${profile.email}</a>\nlinkedin <a href="${L.linkedin}" target="_blank" rel="noopener">${L.linkedin}</a>\nscholar  <a href="${L.scholar}" target="_blank" rel="noopener">Google Scholar</a>\norcid    <a href="${L.orcid}" target="_blank" rel="noopener">${L.orcid}</a>`),

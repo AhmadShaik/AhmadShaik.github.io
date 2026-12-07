@@ -8,6 +8,7 @@ import { initExtract } from './lab/extract';
 import { initStego } from './lab/stego';
 import { initXray } from './lab/xray';
 import { revealOnScroll } from './util';
+import { galleryCount } from './writing';
 
 const root = document.documentElement;
 type Mode = 'exec' | 'explorer';
@@ -20,6 +21,7 @@ renderResearch();
 renderWriting();
 renderContact();
 renderExec();
+if (galleryCount) document.getElementById('nav-gallery')!.hidden = false;
 
 // ---------- view mode ----------
 let hero: ReturnType<typeof initHero> | null = null;
