@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dr. Shaik Ahmad — AI Strategy &amp; Transformation Leader</title>
+    <meta name="description" content="Dr. Shaik Ahmad, AI strategy and transformation leader. I help organisations identify high-value AI opportunities, shape technology strategy, build scalable AI capabilities and turn innovation into measurable business outcomes." />
+    <meta property="og:title" content="Dr. Shaik Ahmad — AI Strategy &amp; Transformation Leader" />
+    <meta property="og:description" content="Enterprise AI · Applied GenAI · Industrial AI · AI Architecture. Case studies, outcomes and a live AI lab." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#080d18" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080d18'/%3E%3Cpath d='M8 23 L13 9 L18 23 M10 18 H16' stroke='%2336b6a0' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='23' cy='21' r='2.4' fill='%232878a8'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <script>
+      // Executive is the default. Explorer when chosen before, or when a link points into an Explorer section.
+      (function () {
+        var h = location.hash, saved = null;
+        try { saved = localStorage.getItem('mode'); } catch (e) {}
+        var explorerLink = /^#(explorer|top|about|arch|run|models|card-|lab|research|writing|contact)/.test(h);
+        if (h === '#exec' || (!explorerLink && saved !== 'explorer')) document.documentElement.dataset.mode = 'exec';
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#x-leadership">Skip to content</a>
+
+    <!-- Boot sequence -->
+    <div id="boot" aria-hidden="true">
+      <pre id="boot-log"></pre>
+      <button id="boot-skip" type="button">skip ↵</button>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Home">
+        <span class="brand-mark">s<span>/</span>a</span>
+        <span class="brand-name">dr.shaik.ahmad</span>
+      </a>
+      <nav class="nav nav-exec" aria-label="Sections">
+        <a href="#x-leadership">leadership</a>
+        <a href="#x-outcomes">outcomes</a>
+        <a href="#x-journey">journey</a>
+        <a href="#x-cases">case studies</a>
+        <a href="#x-research">research</a>
+        <a href="#x-contact">contact</a>
+      </nav>
+      <nav class="nav nav-explorer" aria-label="Sections">
+        <a href="#about">00 about</a>
+        <a href="#run">01 run</a>
+        <a href="#models">02 models</a>
+        <a href="#lab">03 lab</a>
+        <a href="#research">04 research</a>
+        <a href="#writing">05 writing</a>
+        <a href="#contact">06 contact</a>
+      </nav>
+      <div class="top-actions">
+        <button class="kbd-btn" id="agent-open" type="button" aria-label="Open agent console">
+          <span class="kbd">⌘K</span><span class="hide-sm">ask my agent</span>
+        </button>
+        <div class="mode-toggle" role="group" aria-label="View mode">
+          <button type="button" data-set-mode="exec">Executive</button>
+          <button type="button" data-set-mode="explorer">Explorer</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="explorer">
+      <!-- HERO: latent space -->
+      <section id="top" class="hero">
+        <canvas id="latent" aria-hidden="true"></canvas>
+        <svg id="query-lines" aria-hidden="true"></svg>
+        <div id="query-labels" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot live"></span> applied ai · enterprise ai strategy · industrial ai</p>
+          <h1 class="hero-title">
+            <span class="sr-only">Dr. Shaik Ahmad</span>
+            <span aria-hidden="true" class="hero-sub-serif">I teach machines to <em>read</em>, <em>see</em> &amp; <em>decide</em>.</span>
+          </h1>
+          <p class="hero-lede" id="hero-lede"></p>
+          <div class="hero-cta">
+            <a class="btn primary" href="#lab">Open the lab →</a>
+            <a class="btn ghost" href="#models">View model cards</a>
+          </div>
+        </div>
+        <dl class="hero-stats" id="hero-stats"></dl>
+        <p class="hero-hint mono" aria-hidden="true">move cursor = query vector · nearest neighbours light up</p>
+      </section>
+
+      <!-- ABOUT: operating principles as a system prompt + layered architecture -->
+      <section id="about" class="about">
+        <header class="sec-head">
+          <span class="sec-idx mono">00</span>
+          <h2>The <em>system prompt</em> I run on</h2>
+          <p class="sec-sub">Every model gets instructions. These are mine: how I decide what to build, and how to know it works.</p>
+        </header>
+        <div class="about-grid">
+          <div class="sysprompt reveal" id="sysprompt"></div>
+          <div class="about-side">
+            <p class="about-lede reveal" id="about-lede"></p>
+            <blockquote class="philosophy reveal" id="philosophy"></blockquote>
+            <div class="reveal"><h4 class="mono about-h">current interests</h4><div class="interests" id="interests"></div></div>
+          </div>
+        </div>
+        <div class="arch reveal" id="arch"></div>
+      </section>
+
+      <!-- CAREER as training run -->
+      <section id="run" class="run">
+        <div class="run-sticky">
+          <header class="sec-head">
+            <span class="sec-idx mono">01</span>
+            <h2>Career, as a <em>training run</em></h2>
+            <p class="sec-sub">Scroll to train. Each checkpoint is a role; the logs are what it learned.</p>
+          </header>
+          <div class="run-grid">
+            <div class="run-chart-wrap">
+              <div class="run-chart-meta mono">
+                <span>loss</span><span id="run-epoch">epoch 0 / 7</span>
+              </div>
+              <svg id="run-chart" viewBox="0 0 1000 520" preserveAspectRatio="none" role="img" aria-label="Career progression drawn as a decreasing loss curve"></svg>
+              <div class="run-xaxis mono" id="run-xaxis"></div>
+            </div>
+            <aside class="run-panel" aria-live="polite">
+              <div class="mono run-panel-head" id="run-panel-head"></div>
+              <h3 id="run-role"></h3>
+              <p class="run-org" id="run-org"></p>
+              <ol class="run-logs mono" id="run-logs"></ol>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODEL CARDS -->
+      <section id="models" class="models">
+        <header class="sec-head">
+          <span class="sec-idx mono">02</span>
+          <h2>Model cards</h2>
+          <p class="sec-sub">What I've built and led. Open a card for architecture, deployment and evaluation.</p>
+        </header>
+        <div class="card-grid" id="card-grid"></div>
+      </section>
+
+      <!-- LAB -->
+      <section id="lab" class="lab">
+        <header class="sec-head">
+          <span class="sec-idx mono">03</span>
+          <h2>The lab</h2>
+          <p class="sec-sub">Three experiments that run entirely in your browser. Nothing leaves your device.</p>
+        </header>
+        <div class="lab-tabs" role="tablist" aria-label="Lab experiments">
+          <button role="tab" aria-selected="true" aria-controls="lab-extract" id="tab-extract"><span class="mono">exp.01</span> Document extraction</button>
+          <button role="tab" aria-selected="false" aria-controls="lab-xray" id="tab-xray"><span class="mono">exp.02</span> X-ray mirror</button>
+          <button role="tab" aria-selected="false" aria-controls="lab-stego" id="tab-stego"><span class="mono">exp.03</span> Hidden in the pixels</button>
+        </div>
+        <div class="lab-panel" role="tabpanel" id="lab-extract" aria-labelledby="tab-extract"></div>
+        <div class="lab-panel" role="tabpanel" id="lab-xray" aria-labelledby="tab-xray" hidden></div>
+        <div class="lab-panel" role="tabpanel" id="lab-stego" aria-labelledby="tab-stego" hidden></div>
+      </section>
+
+      <!-- RESEARCH -->
+      <section id="research" class="research">
+        <header class="sec-head">
+          <span class="sec-idx mono">04</span>
+          <h2>Research &amp; recognition</h2>
+          <p class="sec-sub">Before LLMs read documents, I was hiding documents inside images.</p>
+        </header>
+        <div class="research-grid">
+          <div class="pubs" id="pubs"></div>
+          <div class="side-stack">
+            <div class="panel" id="awards"></div>
+            <div class="panel" id="edu"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WRITING -->
+      <section id="writing" class="writing">
+        <header class="sec-head">
+          <span class="sec-idx mono">05</span>
+          <h2>Writing</h2>
+          <p class="sec-sub">Notes from the field on computer vision, generative AI, and what it takes to ship them.</p>
+        </header>
+        <div class="writing-grid">
+          <div class="panel log" id="medium-log"></div>
+          <div class="side-stack" id="linkedin-posts"></div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="contact">
+        <header class="sec-head">
+          <span class="sec-idx mono">06</span>
+          <h2>Deploy endpoint</h2>
+          <p class="sec-sub">Open to conversations on enterprise AI, digital workers, and hard document problems.</p>
+        </header>
+        <div class="endpoint" id="endpoint"></div>
+      </section>
+
+      <footer class="foot mono">
+        <span>© <span id="year"></span> Dr. Shaik Ahmad</span>
+        <span>built with three.js · mediapipe · transformers.js · no trackers</span>
+      </footer>
+    </main>
+
+    <!-- EXECUTIVE MODE: plain, fast, printable -->
+    <article id="exec" aria-label="Résumé summary"></article>
+
+    <!-- AGENT CONSOLE -->
+    <div id="agent" class="agent" role="dialog" aria-modal="true" aria-label="Agent console" hidden>
+      <div class="agent-win">
+        <div class="agent-bar mono">
+          <span class="lights"><i></i><i></i><i></i></span>
+          <span>ahmad@portfolio:~ — agent</span>
+          <span id="agent-retriever" class="pill">retriever: bm25</span>
+          <button type="button" id="agent-close" aria-label="Close">esc</button>
+        </div>
+        <div class="agent-out mono" id="agent-out" aria-live="polite"></div>
+        <form class="agent-in mono" id="agent-form" autocomplete="off">
+          <label for="agent-input">❯</label>
+          <input id="agent-input" spellcheck="false" placeholder="ask anything, or type 'help'" />
+        </form>
+      </div>
+    </div>
+
+    <div class="statusbar mono" aria-hidden="true">
+      <span><span class="dot live"></span> inference: online</span>
+      <span id="sb-section">section: hero</span>
+      <span class="hide-sm" id="sb-fps">fps: --</span>
+      <span class="hide-sm">tz: IST (UTC+5:30)</span>
+      <span class="push">press <b>/</b> or <b>⌘K</b></span>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
