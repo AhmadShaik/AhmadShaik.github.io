@@ -273,6 +273,8 @@ export function renderExec() {
 
   $('#exec').innerHTML = `
   <section class="xh">
+    <div class="xh-grid">
+    <div class="xh-text">
     <p class="mono xh-eyebrow"><span class="dot live"></span> ${esc(profile.location)} · open to conversations</p>
     <h1>${esc(profile.fullName)}</h1>
     <p class="xh-pos">AI Strategy &amp; <em>Transformation</em> Leader</p>
@@ -283,6 +285,12 @@ export function renderExec() {
       <a class="btn primary" href="mailto:${profile.email}?subject=Let%27s%20talk">Start a conversation</a>
       <a class="btn ghost" href="#x-cases">See the case studies</a>
       <button class="btn ghost" type="button" data-explore="#lab">Explore the lab →</button>
+    </div>
+    </div>
+    <picture class="xh-photo">
+      <source srcset="${import.meta.env.BASE_URL}images/portrait.webp" type="image/webp" />
+      <img src="${import.meta.env.BASE_URL}images/portrait.jpg" width="640" height="800" alt="Portrait of ${esc(profile.fullName)}" fetchpriority="high" decoding="async" />
+    </picture>
     </div>
     <dl class="xh-kpis">${headline.map((h) => `<div><dd>${kpi(h)}</dd><dt>${esc(h.label)}</dt></div>`).join('')}</dl>
   </section>
