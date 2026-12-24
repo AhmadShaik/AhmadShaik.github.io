@@ -6,7 +6,7 @@ const LINES: [string, string][] = [
   ['', 'tokenizer: documents, contracts, invoices ✓'],
   ['', 'vision backbone: 150+ cameras · TensorRT engine ✓'],
   ['', 'retriever: hybrid (bm25 + dense) ✓'],
-  ['', 'team: 20 data scientists attached ✓'],
+  ['', 'team: data scientists in the loop ✓'],
   ['', 'steganographic payload detected in /lab … ignoring for now'],
   ['ok', 'ready · listening on https://you'],
 ];
