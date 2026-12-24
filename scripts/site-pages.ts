@@ -140,9 +140,6 @@ const fmtDate = (iso: string) =>
   new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const abs = (base: string, path: string) => SITE + base + path.replace(/^\//, '');
 
-const FAVICON =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080d18'/%3E%3Cpath d='M8 23 L13 9 L18 23 M10 18 H16' stroke='%2336b6a0' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='23' cy='21' r='2.4' fill='%232878a8'/%3E%3C/svg%3E";
-
 interface Ctx { base: string; css: string; galleryJs: string; hasGallery: boolean; preview: boolean }
 
 function layout(c: Ctx, o: { title: string; description: string; path: string; active: string; body: string; image?: string; type?: string; scripts?: string; head?: string }) {
@@ -173,7 +170,9 @@ function layout(c: Ctx, o: { title: string; description: string; path: string; a
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="${img}" />
 <meta name="theme-color" content="#080d18" />
-<link rel="icon" href="${FAVICON}" />
+<link rel="icon" href="${b}favicon.ico" sizes="32x32" />
+<link rel="icon" href="${b}favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="${b}apple-touch-icon.png" />
 <link rel="alternate" type="application/rss+xml" title="${esc(profile.fullName)} — Writing" href="${b}writing/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
