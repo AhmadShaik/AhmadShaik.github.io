@@ -6,7 +6,7 @@
  *   public/gallery, public/writing  processed, metadata-free images
  *
  * Drafts and unpublished photos show up in `npm run dev` and when DRAFTS=1, never in a normal build.
- * The main app reads a summary through the `virtual:site-index` module.
+ * The main app reads a summary through the `virtual:site-index` module, and the Executive page is written into index.html.
  */
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, extname, basename } from 'node:path';
@@ -14,7 +14,8 @@ import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
 import { marked } from 'marked';
 import sharp from 'sharp';
-import { articles, profile } from '../src/content';
+import { articles, education, expertise, interests, profile, recognition } from '../src/content';
+import { execHtml } from '../src/sections/exec';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url)).replace(/\/$/, '');
 const SITE = 'https://shaikahmad.com';
@@ -140,6 +141,49 @@ const fmtDate = (iso: string) =>
   new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const abs = (base: string, path: string) => SITE + base + path.replace(/^\//, '');
 
+/** Search engines join these profiles to one person through the shared @id. */
+const PERSON_ID = SITE + '/#person';
+const jsonLd = (data: object) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+const personLd = () => jsonLd({
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: SITE + '/',
+  mainEntity: {
+    '@type': 'Person',
+    '@id': PERSON_ID,
+    name: profile.name,
+    honorificPrefix: profile.honorific,
+    alternateName: profile.fullName,
+    url: SITE + '/',
+    image: SITE + '/images/portrait.jpg',
+    jobTitle: profile.title,
+    description: profile.valueProp,
+    homeLocation: { '@type': 'Place', name: profile.location },
+    alumniOf: [...new Set(education.map((e) => e.school))].map((name) => ({ '@type': 'CollegeOrUniversity', name })),
+    award: recognition.filter((r) => r.what.includes('Award')).map((r) => `${r.what}, ${r.where}, ${r.when}`),
+    knowsAbout: [...new Set([...interests, ...expertise['Generative AI'], 'Computer vision'])],
+    sameAs: Object.values(profile.links),
+  },
+});
+
+/** Fills the placeholders in index.html so the main page is complete without JavaScript. */
+function fillHome(html: string, base: string, posts: Post[], hasGallery: boolean) {
+  const writing = [
+    ...posts.map((p) => ({ title: p.title, url: `${base}writing/${p.slug}/`, date: p.date, minutes: p.minutes, summary: p.summary, tags: p.tags, own: true })),
+    ...articles.map((a) => ({ ...a, own: false })),
+  ].sort((a, b) => b.date.localeCompare(a.date));
+  const parts: Record<string, string> = {
+    '<!--exec-->': execHtml({ base, writing }),
+    '<!--nav-gallery-->': hasGallery ? `<a href="${base}gallery/">gallery</a>` : '',
+    '<!--person-ld-->': personLd(),
+  };
+  for (const [mark, value] of Object.entries(parts)) {
+    if (!html.includes(mark)) throw new Error(`index.html: the ${mark} placeholder is missing`);
+    html = html.replace(mark, () => value);
+  }
+  return html;
+}
+
 interface Ctx { base: string; css: string; galleryJs: string; hasGallery: boolean; preview: boolean }
 
 function layout(c: Ctx, o: { title: string; description: string; path: string; active: string; body: string; image?: string; type?: string; scripts?: string; head?: string }) {
@@ -263,10 +307,10 @@ function postPage(c: Ctx, p: Post, prev?: Post, next?: Post) {
   ${prev ? `<a class="r" href="${b}writing/${prev.slug}/"><span class="mono">older →</span>${esc(prev.title)}</a>` : '<span></span>'}
 </nav>`
     : '';
-  const ld = JSON.stringify({
+  const ld = jsonLd({
     '@context': 'https://schema.org', '@type': 'Article', headline: p.title, datePublished: p.date, description: p.summary,
-    author: { '@type': 'Person', name: profile.fullName, url: SITE + '/' },
-  }).replace(/</g, '\\u003c');
+    author: { '@type': 'Person', '@id': PERSON_ID, name: profile.fullName, url: SITE + '/' },
+  });
   const body = `<article class="post${p.toc.length >= 3 ? ' has-toc' : ''}">
   <header class="post-head">
     <a class="back mono" href="${b}writing/">← all writing</a>
@@ -297,7 +341,7 @@ function postPage(c: Ctx, p: Post, prev?: Post, next?: Post) {
     body,
     image: p.cover,
     type: 'article',
-    head: `<meta property="article:published_time" content="${p.date}" />\n<script type="application/ld+json">${ld}</script>`,
+    head: `<meta property="article:published_time" content="${p.date}" />\n${ld}`,
   });
 }
 
@@ -393,11 +437,12 @@ export function sitePages(): Plugin {
       base = cfg.base;
       preview = cfg.command === 'serve' || process.env.DRAFTS === '1';
     },
+    transformIndexHtml: { order: 'pre', handler: (html) => fillHome(html, base, loadPosts(preview), loadPhotos(preview).length > 0) },
     resolveId: (id) => (id === VIRTUAL ? '\0' + VIRTUAL : undefined),
     load(id) {
       if (id !== '\0' + VIRTUAL) return;
       const posts = loadPosts(preview).map(({ slug, title, date, summary, tags, minutes, draft }) => ({ slug, title, date, summary, tags, minutes, draft }));
-      return `export default ${JSON.stringify({ posts, galleryCount: loadPhotos(preview).length })};`;
+      return `export default ${JSON.stringify({ posts })};`;
     },
     async buildStart() {
       if (preview) return;

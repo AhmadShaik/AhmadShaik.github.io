@@ -93,6 +93,10 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 .mode-toggle button { background: none; border: 0; color: var(--muted); font: 500 12px var(--sans); padding: 5px 10px; border-radius: 6px; cursor: pointer; }
 .mode-toggle button[aria-pressed='true'] { background: var(--acid); color: var(--acid-ink); }
 @media (max-width: 900px) { .nav { display: none; } }
+.menu-btn { display: none; width: 38px; height: 36px; padding: 0; background: var(--panel); border: 1px solid var(--line-2); border-radius: 9px; cursor: pointer; }
+.menu-btn i { display: block; width: 16px; height: 1.5px; margin: 5px auto; background: var(--text); transition: transform 0.2s; }
+.menu-open .menu-btn i:first-child { transform: translateY(3.25px) rotate(45deg); }
+.menu-open .menu-btn i:last-child { transform: translateY(-3.25px) rotate(-45deg); }
 @media (max-width: 560px) { .hide-sm { display: none; } .brand-name { display: none; } }
 
 /* ---------- shared ---------- */
@@ -432,6 +436,17 @@ section { position: relative; padding: 120px var(--gutter); max-width: var(--max
 #exec { display: none; }
 .nav-exec { display: none; }
 @media (min-width: 901px) { :root[data-mode='exec'] .nav-exec { display: flex; } }
+@media (max-width: 900px) {
+  .menu-btn { display: block; }
+  .menu-open[data-mode='exec'] .nav-exec,
+  .menu-open:not([data-mode='exec']) .nav-explorer {
+    display: grid; gap: 0; position: absolute; top: 100%; left: 0; right: 0; padding: 6px var(--gutter) 14px;
+    max-height: calc(100dvh - 100%); overflow-y: auto; background: var(--bg-2); border-bottom: 1px solid var(--line-2); font-size: 15px;
+  }
+  .menu-open .nav a { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .menu-open .nav a:last-child { border-bottom: 0; }
+}
+@media (max-width: 360px) { .top-actions { gap: 6px; } .mode-toggle button { padding: 5px 7px; } .kbd-btn { padding: 6px; } }
 :root[data-mode='exec'] .nav-explorer,
 :root[data-mode='exec'] #explorer,
 :root[data-mode='exec'] .statusbar,

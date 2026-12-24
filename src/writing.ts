@@ -1,16 +1,8 @@
 import index from 'virtual:site-index';
 import { articles } from './content';
+import type { WritingItem } from './writing-item';
 
-/** One list of everything written: articles on this site (own: true) and Medium pieces. Newest first. */
-export interface WritingItem {
-  title: string;
-  url: string;
-  date: string;
-  minutes: number;
-  summary: string;
-  tags: string[];
-  own: boolean;
-}
+export { linkAttrs } from './writing-item';
 
 const base = import.meta.env.BASE_URL;
 
@@ -23,8 +15,3 @@ export const allWriting: WritingItem[] = [...ownPosts, ...articles.map((a) => ({
 );
 
 export const writingUrl = `${base}writing/`;
-export const galleryUrl = `${base}gallery/`;
-export const galleryCount = index.galleryCount;
-
-/** Link attributes: same tab for pages on this site, new tab for Medium. */
-export const linkAttrs = (w: WritingItem) => (w.own ? '' : ' target="_blank" rel="noopener"');

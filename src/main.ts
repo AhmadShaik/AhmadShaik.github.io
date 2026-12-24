@@ -2,13 +2,12 @@ import './styles.css';
 import { runBoot } from './sections/boot';
 import { initHero } from './sections/hero';
 import { initRun } from './sections/run';
-import { renderHero, renderAbout, renderModels, renderResearch, renderWriting, renderContact, renderExec } from './sections/static';
+import { renderHero, renderAbout, renderModels, renderResearch, renderWriting, renderContact } from './sections/static';
 import { initAgent } from './sections/agent';
 import { initExtract } from './lab/extract';
 import { initStego } from './lab/stego';
 import { initXray } from './lab/xray';
 import { revealOnScroll } from './util';
-import { galleryCount } from './writing';
 
 const root = document.documentElement;
 type Mode = 'exec' | 'explorer';
@@ -20,8 +19,8 @@ renderModels();
 renderResearch();
 renderWriting();
 renderContact();
-renderExec();
-if (galleryCount) document.getElementById('nav-gallery')!.hidden = false;
+// The Executive page is already in the HTML (see scripts/site-pages.ts).
+document.getElementById('exec-print')!.addEventListener('click', () => window.print());
 
 // ---------- view mode ----------
 let hero: ReturnType<typeof initHero> | null = null;
@@ -55,6 +54,23 @@ document.addEventListener('click', (e) => {
     });
   }
   if (t.closest('[data-open-agent]')) document.getElementById('agent-open')!.click();
+});
+
+// ---------- small-screen menu ----------
+const menuBtn = document.getElementById('menu-open')!;
+function setMenu(open: boolean) {
+  root.classList.toggle('menu-open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+}
+menuBtn.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')));
+document.addEventListener('click', (e) => {
+  const t = e.target as HTMLElement;
+  if (t.closest('.nav a') || !t.closest('.topbar')) setMenu(false);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || !root.classList.contains('menu-open')) return;
+  setMenu(false);
+  menuBtn.focus();
 });
 
 // ---------- lab ----------

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mode="exec">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -21,16 +21,17 @@
     <link rel="icon" href="%BASE_URL%favicon.ico" sizes="32x32" />
     <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <!--person-ld-->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
     <script>
-      // Executive is the default. Explorer when chosen before, or when a link points into an Explorer section.
+      // Executive is the default (set on <html>, so it also shows without JavaScript). Explorer when chosen before, or when a link points into an Explorer section.
       (function () {
         var h = location.hash, saved = null;
         try { saved = localStorage.getItem('mode'); } catch (e) {}
         var explorerLink = /^#(explorer|top|about|arch|run|models|card-|lab|research|writing|contact)/.test(h);
-        if (h === '#exec' || (!explorerLink && saved !== 'explorer')) document.documentElement.dataset.mode = 'exec';
+        if (h !== '#exec' && (explorerLink || saved === 'explorer')) delete document.documentElement.dataset.mode;
       })();
     </script>
   </head>
@@ -55,7 +56,7 @@
         <a href="#x-cases">case studies</a>
         <a href="#x-research">research</a>
         <a href="%BASE_URL%writing/">writing</a>
-        <a href="%BASE_URL%gallery/" id="nav-gallery" hidden>gallery</a>
+        <!--nav-gallery-->
         <a href="#x-contact">contact</a>
       </nav>
       <nav class="nav nav-explorer" aria-label="Sections">
@@ -75,6 +76,7 @@
           <button type="button" data-set-mode="exec">Executive</button>
           <button type="button" data-set-mode="explorer">Explorer</button>
         </div>
+        <button class="menu-btn" id="menu-open" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
       </div>
     </header>
 
@@ -217,7 +219,7 @@
     </main>
 
     <!-- EXECUTIVE MODE: plain, fast, printable -->
-    <article id="exec" aria-label="Résumé summary"></article>
+    <article id="exec" aria-label="Résumé summary"><!--exec--></article>
 
     <!-- AGENT CONSOLE -->
     <div id="agent" class="agent" role="dialog" aria-modal="true" aria-label="Agent console" hidden>
